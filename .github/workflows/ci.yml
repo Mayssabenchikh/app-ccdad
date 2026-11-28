@@ -62,6 +62,10 @@ jobs:
           git clone "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY_OWNER}/config-ccdad.git"
           cd config-ccdad
           sed -i "s|image: .*app-ccdad:.*|image: ${IMAGE}:${GITHUB_SHA}|" apps/app-ccdad/rollout.yaml
+          if git diff --quiet; then
+            echo "L'image est deja a jour dans config-ccdad : rien a deployer"
+            exit 0
+          fi
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
           git commit -am "deploy: app-ccdad ${GITHUB_SHA}"
