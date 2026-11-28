@@ -39,7 +39,7 @@ jobs:
         run: docker build --build-arg APP_VERSION=${GITHUB_SHA::7} -t "$IMAGE:$GITHUB_SHA" .
 
       - name: Scan Trivy
-        uses: aquasecurity/trivy-action@0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ env.IMAGE }}:${{ github.sha }}
           severity: CRITICAL,HIGH
