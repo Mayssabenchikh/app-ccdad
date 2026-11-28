@@ -31,7 +31,7 @@ app.get('/health', (req, res) => {
 });
 
 app.get('/api/items', (req, res) => {
-  res.json({ items: ['serveur', 'routeur', 'switch'] });
+  res.json({ items: ['serveur', 'routeur', 'switch', 'pare-feu'] });
 });
 
 app.get('/metrics', async (req, res) => {
