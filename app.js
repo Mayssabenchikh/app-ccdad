@@ -23,7 +23,7 @@ app.use((req, res, next) => {
 });
 
 app.get('/', (req, res) => {
-  res.json({ app: 'ccdad', version: VERSION });
+  res.json({ app: 'ccdad', version: VERSION, message: 'Bienvenue sur app-ccdad' });
 });
 
 app.get('/health', (req, res) => {
