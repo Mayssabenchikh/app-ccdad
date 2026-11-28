@@ -31,9 +31,8 @@ app.get('/health', (req, res) => {
 });
 
 app.get('/api/items', (req, res) => {
-  res.json({ items: ['serveur', 'routeur', 'switch', 'pare-feu'] });
+  res.status(500).json({ error: 'base de donnees injoignable' });
 });
-
 app.get('/metrics', async (req, res) => {
   res.set('Content-Type', client.register.contentType);
   res.send(await client.register.metrics());
