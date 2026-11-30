@@ -31,7 +31,7 @@ app.get('/health', (req, res) => {
 });
 
 app.get('/api/items', (req, res) => {
-  res.json({ items: ['serveur', 'routeur', 'switch', 'pare-feu'] });
+  res.status(500).json({ error: 'source de donnees indisponible' });
 });
 app.get('/metrics', async (req, res) => {
   res.set('Content-Type', client.register.contentType);
